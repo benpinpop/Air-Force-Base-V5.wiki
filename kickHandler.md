@@ -1,12 +1,10 @@
-# kickHandler 
+The kickHandler is a top-level module providing kick functions to back-end modules to remove exploiters or exceptions. After kicking a user three times, they will be automatically banned from the game. The kickHandler is meant to **not have false positives,** while they are still possible. Any false kicks should be reported to any developer immediately as they are on a permanent record and will not change without developer code execution. 
 
-The kickHandler is a top level module providing kick functions to back-end modules for removal of exploiters or exceptions. After kicking a user three times, they will be automatically banned from the game. The kickHandler is meant to **not have false positives,** while they are still possible. Any false kicks should be reported to any developer immediately as they are on a permanent record and will not change without developer code execution. 
-
-## Error Code Documentation
+# Error Code Documentation
 **Any codes that COULD have false positives are indicated below.**
 
 - R1: - Not authorized to use radio, attempting to send a message through remote.
-- R2: - Attempting to get cache of a channel but is not allowed to broadcast on any channels. 
+- R2: - Attempting to get a cache of a channel but is not allowed to broadcast on any channels. 
 - R3 - Attempting to set callsign as blank or over 5 characters.
 - R4 - Attempting to bypass distress radio cooldown **or** (DEBUG: MESSAGE IS NIL AND ISDISTRESSMESSAGE IS NIL/FALSE) - **FALSE POSITIVE POSSIBILITY**
 
