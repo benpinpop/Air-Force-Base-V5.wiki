@@ -29,3 +29,8 @@ Kicks the user from the game with the provided errorCode, logging it into a data
 ```lua
 kickHandler.kickUser(game.Players.benpinpop,"R9")
 ```
+
+###  kickHandler.loadPlayerData = function(player: Player) 
+**INTERNAL FUNCTION**
+
+Loads player data on join. Not meant to be called by any module other than the playerAdded module. 
