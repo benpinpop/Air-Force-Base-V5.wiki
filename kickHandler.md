@@ -10,7 +10,7 @@ The kickHandler is a top-level module providing kick functions to back-end modul
 - R3 - Attempting to set callsign as blank or over 5 characters.
 - R4 - Attempting to bypass distress radio cooldown **or** (DEBUG: MESSAGE IS NIL AND ISDISTRESSMESSAGE IS NIL/FALSE) - **FALSE POSITIVE POSSIBILITY**
 
-## kickHandler falsely bans a user
+# KickHandler falsely bans a user
 
 If a user needs their data cleared and headquarters is absolutely clear that it isn't a false ban, they are to direct a developer to run the following code into the development console. 
 
