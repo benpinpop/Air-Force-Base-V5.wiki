@@ -1,3 +1,5 @@
+# Description
+
 The kickHandler is a top-level module providing kick functions to back-end modules to remove exploiters or exceptions. After kicking a user three times, they will be automatically banned from the game. The kickHandler is meant to **not have false positives,** while they are still possible. Any false kicks should be reported to any developer immediately as they are on a permanent record and will not change without developer code execution. 
 
 # Error Code Documentation
@@ -17,4 +19,13 @@ local playerUserId = INPUTUSERIDHERE
 local DataStoreService = game:GetService("DataStoreService")
 local kickDataStore = DataStoreService:GetDataStore("kickDataStore")
 kickDataStore:RemoveAsync(playerUserId)
+```
+
+# Function Documentation
+### kickHandler.kickUser(player: Player, errorCode: string) 
+Kicks the user from the game with the provided errorCode, logging it into a datastore.
+
+**Usage:**
+```lua
+kickHandler.kickUser(game.Players.benpinpop,"R9")
 ```
