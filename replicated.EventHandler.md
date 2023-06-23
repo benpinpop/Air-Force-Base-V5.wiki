@@ -44,3 +44,67 @@ else
 end
 ```
 
+## Event Class
+
+The `Event` module in a sense is an overarching class that covers all types of events. In comparison to how BasePart is the base class to MeshParts, Parts, etc, the Event class provides basic utility and standardization for all events except for RemoteFunctions. 
+
+### Usage
+
+An object of the event class is created through the eventHandler, which documentation is provided for above. 
+
+### Methods
+
+The `Event` module provides the following methods:
+
+#### Event.initialize(eventInstance: Instance)
+Creates and initializes an `Event` object with the given `eventInstance`. Returns the initialized `Event` object.
+
+```lua
+local event = Event.initialize(eventInstance)
+```
+
+#### Event:Fire(...)
+Fires the event with the specified arguments. The behavior depends on whether the code is running on the server or the client. Returns the result if it is a `RemoteFunction` invocation.
+
+```lua
+event:Fire(...)
+```
+
+#### Event:FireAllClients(...)
+Fires the event for all connected clients with the specified arguments. This method can only be used on the server.
+
+```lua
+event:FireAllClients(...)
+```
+
+#### Event:Wait()
+Waits for the event to be fired. This method is only available for `RemoteEvent` and `BindableEvent` types. If called on a `RemoteFunction`, it will display a warning message.
+
+```lua
+event:Wait()
+```
+
+#### Event:OnEvent(Callback: function)
+Sets up a callback function to be executed when the event is fired. The callback function receives the event arguments.
+
+```lua
+event:OnEvent(function(...)
+    -- Callback function code
+end)
+```
+
+#### Event:Disconnect()
+Disconnects the previously set callback function from the event. It stops listening to the event.
+
+```lua
+event:Disconnect()
+```
+
+### Notes
+
+- The `Event` module provides a convenient interface for interacting with different types of events: `RemoteEvent`, `RemoteFunction`, and `BindableEvent`.
+- The `Fire` method handles firing the event based on the server or client context.
+- The `FireAllClients` method is specifically designed for server-side usage to fire an event for all connected clients.
+- The `Wait` method allows code to wait until the event is fired, but it is only available for `RemoteEvent` and `BindableEvent` types.
+- The `OnEvent` method sets up a callback function to be executed when the event is fired.
+- The `Disconnect` method disconnects the callback function from the event, stopping further event handling.
