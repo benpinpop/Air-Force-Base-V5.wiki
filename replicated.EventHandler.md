@@ -56,36 +56,29 @@ An object of the event class is created through the eventHandler, which document
 
 The `Event` module provides the following methods:
 
-#### Event.initialize(eventInstance: Instance)
-Creates and initializes an `Event` object with the given `eventInstance`. Returns the initialized `Event` object.
-
-```lua
-local event = Event.initialize(eventInstance)
-```
-
 #### Event:Fire(...)
-Fires the event with the specified arguments. The behavior depends on whether the code is running on the server or the client. Returns the result if it is a `RemoteFunction` invocation.
+Fires the event with the specified arguments (any). The behavior depends on whether the code is running on the server or the client. Returns the result if it is a `RemoteFunction` invocation.
 
 ```lua
 event:Fire(...)
 ```
 
 #### Event:FireAllClients(...)
-Fires the event for all connected clients with the specified arguments. This method can only be used on the server.
+Fires the event for all connected clients with the specified arguments (any). This method can only be used on the server.
 
 ```lua
 event:FireAllClients(...)
 ```
 
 #### Event:Wait()
-Waits for the event to be fired. This method is only available for `RemoteEvent` and `BindableEvent` types. If called on a `RemoteFunction`, it will display a warning message.
+Waits for the event to be fired. ([This is the same as doing Object.Event:Wait()](https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Wait)) This method is only available for `RemoteEvent` and `BindableEvent` types. If called on a `RemoteFunction`, it will display a warning message.
 
 ```lua
 event:Wait()
 ```
 
 #### Event:OnEvent(Callback: function)
-Sets up a callback function to be executed when the event is fired. The callback function receives the event arguments.
+Sets up a callback function to be executed when the event is fired. The callback function receives the event arguments. The `OnEvent` method of the `Event` module automatically disconnects any previously set callback function before setting up a new one.
 
 ```lua
 event:OnEvent(function(...)
@@ -101,10 +94,6 @@ event:Disconnect()
 ```
 
 ### Notes
+- Each `Event` object can have only one active callback function at a time. Setting up multiple callback functions on the same `Event` object will result in the previous ones being disconnected and replaced by the latest one.
+- To listen for multiple events simultaneously, create separate `Event` objects for each event you want to handle and set up distinct callback functions for each object.
 
-- The `Event` module provides a convenient interface for interacting with different types of events: `RemoteEvent`, `RemoteFunction`, and `BindableEvent`.
-- The `Fire` method handles firing the event based on the server or client context.
-- The `FireAllClients` method is specifically designed for server-side usage to fire an event for all connected clients.
-- The `Wait` method allows code to wait until the event is fired, but it is only available for `RemoteEvent` and `BindableEvent` types.
-- The `OnEvent` method sets up a callback function to be executed when the event is fired.
-- The `Disconnect` method disconnects the callback function from the event, stopping further event handling.
