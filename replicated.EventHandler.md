@@ -7,7 +7,7 @@ The `eventHandler` module is responsible for handling events within the replicat
 To use the `eventHandler` module, require it in your code using the following Lua snippet:
 
 ```lua
-local eventHandler = require(script.eventHandler)
+local eventHandler = require(game:GetService("ReplicatedStorage").replicatedFramework.modules.EventHandler)
 ```
 
 ### Methods
