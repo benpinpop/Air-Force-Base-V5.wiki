@@ -14,7 +14,7 @@ After 3 kicks from the kickHandler, the player will be permanently banned.
 
 ## KickHandler Falsely Bans a User
 
-If a user needs their data cleared and the headquarters is certain that it is not a false ban, a developer should be directed to run the following code in the development console:
+If a user needs their data cleared and the headquarters is certain that it is a false ban, a developer should be directed to run the following code in the development console:
 
 ```lua
 local playerUserId = INPUTUSERIDHERE
