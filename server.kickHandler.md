@@ -2,6 +2,8 @@
 
 The `kickHandler` module is a top-level module that provides kick functions to back-end modules for removing exploiters or handling exceptions. It includes functionality to automatically ban a user from the game after being kicked three times. The kickHandler aims to minimize false positives; however, they are still possible. Any false kicks should be reported to a developer immediately, as they are recorded permanently and require developer code execution to modify.
 
+After 3 kicks from the kickHandler, the player will be permanently banned.
+
 ## Error Code Documentation
 **Codes that could potentially have false positives are indicated below with "FALSE POSITIVE POSSIBILITY."**
 
