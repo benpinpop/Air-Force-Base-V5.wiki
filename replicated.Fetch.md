@@ -1,4 +1,4 @@
-The `fetch` module is a Lua module that provides functionality to retrieve assets and configurations within the framework. It is designed to be accessible from both the server and client scripts, and it resides within the framework modules folder.
+The `fetch` module is a module that provides functionality to retrieve assets and configurations within the framework. It is designed to be accessible from both the server and client scripts, and it resides within the framework modules folder.
 
 ### Usage
 
