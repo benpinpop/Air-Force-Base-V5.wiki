@@ -7,10 +7,16 @@ After 3 kicks from the kickHandler, the player will be permanently banned.
 ## Error Code Documentation
 **Codes that could potentially have false positives are indicated below with "FALSE POSITIVE POSSIBILITY."**
 
-- R1: Not authorized to use the radio and attempting to send a message through remote.
-- R2: Attempting to get a cache of a channel but not allowed to broadcast on any channels.
-- R3: Attempting to set the callsign as blank or over 5 characters.
-- R4: Attempting to bypass distress radio cooldown or (DEBUG: MESSAGE IS NIL AND ISDISTRESSMESSAGE IS NIL/FALSE) - **FALSE POSITIVE POSSIBILITY**
+```lua
+['R1'] = "User is not authorized to use radio, attempting to send a message through remote.",
+['R2'] = "User attempted to get a cache of a channel but is not allowed to broadcast on any channels.",
+['R3'] = "User attempted to set callsign as blank or over 5 characters.",
+['R4'] = "User attempted to bypass distress radio cooldown", (DEBUG: MESSAGE IS NIL AND ISDISTRESSMESSAGE IS NIL/FALSE) - **FALSE POSITIVE POSSIBILITY**
+['W1'] = "User attempted to join server that is whitelist enabled.",
+["T1"] = "User attempted to fire the team change remote without team information",
+["VS1"] = "User attempted to spawn an aircraft but user lacks the proper team permission.",
+["VS2"] = "Client Model and Valid Vehicle Model mismatch. Confirmed exploiting." 
+```
 
 ## KickHandler Falsely Bans a User
 
